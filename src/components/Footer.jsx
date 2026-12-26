@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { CalendarCheck2 } from 'lucide-react';
 
 export default function Footer() {
   return (
@@ -6,7 +7,9 @@ export default function Footer() {
       <div className="mx-auto flex max-w-[1120px] flex-wrap gap-12 px-6 py-14">
         <div className="min-w-0 flex-[0_0_240px]">
           <div className="mb-3 flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 text-base">📅</span>
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-sm">
+              <CalendarCheck2 className="h-4 w-4" strokeWidth={2.5} />
+            </span>
             <span className="text-base font-bold tracking-tight text-white">Booklyft</span>
           </div>
           <p className="text-sm leading-relaxed text-slate-500">
@@ -39,7 +42,7 @@ export default function Footer() {
       </div>
       <div className="mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-2 border-t border-white/10 px-6 py-5 text-sm text-slate-500">
         <span>© {new Date().getFullYear()} Booklyft. All rights reserved.</span>
-        <span>Built with ❤️ for small businesses</span>
+        <span>Built for small businesses</span>
       </div>
     </footer>
   );

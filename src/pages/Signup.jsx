@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { CalendarCheck2 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -18,7 +19,9 @@ export default function Signup() {
     <div className="flex min-h-screen font-sans">
       <div className="flex flex-[0_0_420px] flex-col bg-gradient-to-b from-slate-900 to-slate-800 px-12 py-10 text-white max-md:flex-1">
         <Link to="/" className="mb-auto flex items-center gap-2.5 no-underline">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 text-xl">📅</span>
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 text-white">
+            <CalendarCheck2 className="h-4 w-4" strokeWidth={2.5} />
+          </span>
           <span className="text-lg font-bold tracking-tight text-white">Booklyft</span>
         </Link>
         <div className="flex flex-1 flex-col justify-center pb-10">

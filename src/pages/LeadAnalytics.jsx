@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { Users, CheckCircle2, UserMinus } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
 import { StatCard } from '../components/shared/StatCard';
 import useDashboardData from './dashboard/useDashboardData';
@@ -56,9 +57,9 @@ export default function LeadAnalytics() {
       </p>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <StatCard label={`Leads (${attributionWindowDays}d)`} value={Math.round(leads)} />
-        <StatCard label={`Conversions (${attributionWindowDays}d)`} value={`${leadConversionRate.toFixed(1)}%`} />
-        <StatCard label={`Dropped (${attributionWindowDays}d)`} value={Math.round(droppedLeads)} />
+        <StatCard label={`Leads (${attributionWindowDays}d)`} value={Math.round(leads)} icon={Users} />
+        <StatCard label={`Conversions (${attributionWindowDays}d)`} value={`${leadConversionRate.toFixed(1)}%`} icon={CheckCircle2} />
+        <StatCard label={`Dropped (${attributionWindowDays}d)`} value={Math.round(droppedLeads)} icon={UserMinus} />
       </div>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Megaphone } from 'lucide-react';
 import api from '../../lib/api';
 import { Button } from '../../components/ui/button';
 import { Badge } from '../../components/ui/badge';
@@ -141,7 +142,7 @@ export default function CampaignHistory() {
             <div className="py-8 text-center text-sm text-red-600">{error}</div>
           ) : campaigns.length === 0 ? (
             <EmptyState
-              icon="📣"
+              icon={Megaphone}
               title="No campaigns yet"
               description="Create your first campaign to reach customers at scale."
               action={

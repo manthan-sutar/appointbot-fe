@@ -16,6 +16,7 @@ import {
   ChevronRightIcon,
   BriefcaseIcon,
   Clock,
+  CalendarCheck2,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import api from '../lib/api';
@@ -125,8 +126,8 @@ export function AppSidebar({ owner, onLogout, ...props }) {
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" asChild>
               <Link to="/dashboard/">
-                <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-foreground text-background text-base">
-                  📅
+                <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 text-white">
+                  <CalendarCheck2 className="size-4" strokeWidth={2.5} />
                 </div>
                 <div className="flex flex-col leading-tight">
                   <span className="text-sm font-semibold">Booklyft</span>

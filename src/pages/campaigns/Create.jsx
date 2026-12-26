@@ -146,27 +146,29 @@ export default function CreateCampaign() {
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-muted-foreground">Audience</label>
-                <select
-                  className="w-full rounded-lg border bg-card px-3 py-2 text-sm outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  value={audienceType}
-                  onChange={(e) => setAudienceType(e.target.value)}
-                >
-                  {AUDIENCE_OPTIONS.map((o) => (
-                    <option key={o.value} value={o.value}>{o.label}</option>
-                  ))}
-                </select>
+                <Select value={audienceType} onValueChange={setAudienceType}>
+                  <SelectTrigger className="w-full">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {AUDIENCE_OPTIONS.map((o) => (
+                      <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
               </div>
 
               <div>
                 <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-muted-foreground">Send Type</label>
-                <select
-                  className="w-full rounded-lg border bg-card px-3 py-2 text-sm outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  value={sendMode}
-                  onChange={(e) => setSendMode(e.target.value)}
-                >
-                  <option value="text">Text message</option>
-                  <option value="template">Meta template</option>
-                </select>
+                <Select value={sendMode} onValueChange={setSendMode}>
+                  <SelectTrigger className="w-full">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="text">Text message</SelectItem>
+                    <SelectItem value="template">Meta template</SelectItem>
+                  </SelectContent>
+                </Select>
               </div>
             </div>
 

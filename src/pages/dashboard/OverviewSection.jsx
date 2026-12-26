@@ -1,3 +1,4 @@
+import { PartyPopper, CalendarDays, CalendarRange, BarChart3 } from 'lucide-react';
 import { Button } from '../../components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/card';
 
@@ -6,7 +7,10 @@ export function NewBusinessBanner({ chatUrl, onCopy }) {
     <div className="rounded-lg border bg-card p-5">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-sm font-semibold text-foreground">🎉 Your bot is live!</p>
+          <p className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
+            <PartyPopper className="h-4 w-4 text-emerald-600" strokeWidth={2} />
+            Your bot is live!
+          </p>
           <p className="mt-1 text-xs text-muted-foreground">
             Share your booking link to get your first appointment. Customers can book 24/7.
           </p>
@@ -26,16 +30,16 @@ export function NewBusinessBanner({ chatUrl, onCopy }) {
 
 export function StatsCards({ stats }) {
   const items = [
-    { label: "Today's Bookings", value: stats?.today ?? 0, icon: '📅' },
+    { label: "Today's Bookings", value: stats?.today ?? 0, icon: CalendarDays },
     {
       label: 'This Month',
       value: stats?.thisMonth ?? 0,
       sub: stats?.limits?.bookingsPerMonth != null && stats.limits.bookingsPerMonth !== Infinity
         ? `/ ${stats.limits.bookingsPerMonth}`
         : null,
-      icon: '📆',
+      icon: CalendarRange,
     },
-    { label: 'Total Bookings', value: stats?.total ?? 0, icon: '📊' },
+    { label: 'Total Bookings', value: stats?.total ?? 0, icon: BarChart3 },
   ];
 
   return (
@@ -46,7 +50,7 @@ export function StatsCards({ stats }) {
             <CardTitle className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
               {item.label}
             </CardTitle>
-            <span className="text-lg">{item.icon}</span>
+            <item.icon className="h-4 w-4 text-muted-foreground" strokeWidth={1.75} />
           </CardHeader>
           <CardContent>
             <div className="flex items-baseline gap-1.5">

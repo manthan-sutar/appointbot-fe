@@ -1,11 +1,19 @@
 import { useState, useEffect } from "react";
 import { useSearchParams, useNavigate, Link } from "react-router-dom";
+import { Lock } from "lucide-react";
 import api from "../lib/api";
 import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
 import { Checkbox } from "../components/ui/checkbox";
 import { Switch } from "../components/ui/switch";
 import { Label } from "../components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "../components/ui/select";
 import {
   Card,
   CardContent,
@@ -305,6 +313,7 @@ export default function Settings() {
         name: business.name,
         phone: business.phone,
         timezone: business.timezone,
+        ownerWhatsappPhone: business.owner_whatsapp_phone || "",
       });
       setBusiness(data.business);
       showToast("Business info saved!");
@@ -418,8 +427,6 @@ export default function Settings() {
     );
   }
 
-  const inputClass =
-    "w-full rounded-lg border bg-card px-3 py-2 text-sm outline-none ring-offset-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
   const labelClass =
     "block text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-1";
 
@@ -560,8 +567,7 @@ export default function Settings() {
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label className={labelClass}>Business Name</label>
-                  <input
-                    className={inputClass}
+                  <Input
                     value={business?.name || ""}
                     onChange={(e) =>
                       setBusiness((b) => ({ ...b, name: e.target.value }))
@@ -570,8 +576,7 @@ export default function Settings() {
                 </div>
                 <div>
                   <label className={labelClass}>Phone</label>
-                  <input
-                    className={inputClass}
+                  <Input
                     value={business?.phone || ""}
                     onChange={(e) =>
                       setBusiness((b) => ({ ...b, phone: e.target.value }))
@@ -581,27 +586,47 @@ export default function Settings() {
               </div>
               <div>
                 <label className={labelClass}>Timezone</label>
-                <select
-                  className={inputClass}
+                <Select
                   value={business?.timezone || "Asia/Kolkata"}
-                  onChange={(e) =>
-                    setBusiness((b) => ({ ...b, timezone: e.target.value }))
+                  onValueChange={(v) =>
+                    setBusiness((b) => ({ ...b, timezone: v }))
                   }
                 >
-                  <option value="Asia/Kolkata">Asia/Kolkata (IST)</option>
-                  <option value="Asia/Dubai">Asia/Dubai (GST)</option>
-                  <option value="America/New_York">
-                    America/New_York (EST)
-                  </option>
-                  <option value="America/Los_Angeles">
-                    America/Los_Angeles (PST)
-                  </option>
-                  <option value="Europe/London">Europe/London (GMT)</option>
-                  <option value="Europe/Paris">Europe/Paris (CET)</option>
-                  <option value="Australia/Sydney">
-                    Australia/Sydney (AEST)
-                  </option>
-                </select>
+                  <SelectTrigger className="w-full">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="Asia/Kolkata">Asia/Kolkata (IST)</SelectItem>
+                    <SelectItem value="Asia/Dubai">Asia/Dubai (GST)</SelectItem>
+                    <SelectItem value="America/New_York">
+                      America/New_York (EST)
+                    </SelectItem>
+                    <SelectItem value="America/Los_Angeles">
+                      America/Los_Angeles (PST)
+                    </SelectItem>
+                    <SelectItem value="Europe/London">Europe/London (GMT)</SelectItem>
+                    <SelectItem value="Europe/Paris">Europe/Paris (CET)</SelectItem>
+                    <SelectItem value="Australia/Sydney">
+                      Australia/Sydney (AEST)
+                    </SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <div>
+                <label className={labelClass}>Your WhatsApp Number (for owner admin commands)</label>
+                <Input
+                  placeholder="e.g. 919876543210"
+                  value={business?.owner_whatsapp_phone || ""}
+                  onChange={(e) =>
+                    setBusiness((b) => ({ ...b, owner_whatsapp_phone: e.target.value }))
+                  }
+                />
+                <p className="mt-1.5 text-xs text-muted-foreground">
+                  Text your bot number from this phone to run admin commands like
+                  <span className="font-mono"> "bookings today"</span>,
+                  <span className="font-mono"> "block Friday"</span> or
+                  <span className="font-mono"> "unblock Friday"</span>.
+                </p>
               </div>
               <div>
                 <label className={labelClass}>Your Chat URL</label>
@@ -1096,7 +1121,7 @@ export default function Settings() {
 
             {/* Security Notice */}
             <div className="flex items-start gap-3 rounded-xl border bg-muted/50 px-4 py-3 text-sm text-foreground">
-              <span className="mt-0.5 flex-shrink-0">🔒</span>
+              <Lock className="mt-0.5 h-4 w-4 flex-shrink-0 text-muted-foreground" strokeWidth={2} />
               <div className="leading-relaxed">
                 <p className="mb-1 font-semibold text-foreground">Secure Widget Integration</p>
                 <p className="mb-1">

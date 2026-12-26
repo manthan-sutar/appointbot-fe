@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { CalendarDays, ClipboardList, Users, Receipt } from 'lucide-react';
 import { Button } from '../../components/ui/button';
 import { Card } from '../../components/ui/card';
 
@@ -21,19 +22,19 @@ export function DashboardHeader({ greeting, ownerEmail, todayStr, businessName }
 }
 
 const QUICK_LINKS = [
-  { to: '/dashboard/appointments', icon: '📅', label: 'Appointments' },
-  { to: '/dashboard/operate/services', icon: '📋', label: 'Services' },
-  { to: '/dashboard/operate/staff', icon: '👤', label: 'Staff' },
-  { to: '/dashboard/customers', icon: '🧾', label: 'Customers' },
+  { to: '/dashboard/appointments', icon: CalendarDays, label: 'Appointments' },
+  { to: '/dashboard/operate/services', icon: ClipboardList, label: 'Services' },
+  { to: '/dashboard/operate/staff', icon: Users, label: 'Staff' },
+  { to: '/dashboard/customers', icon: Receipt, label: 'Customers' },
 ];
 
 export function QuickActions() {
   return (
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-      {QUICK_LINKS.map(({ to, icon, label }) => (
+      {QUICK_LINKS.map(({ to, icon: Icon, label }) => (
         <Link key={to} to={to} className="group">
           <Card className="flex h-full flex-col items-center justify-center gap-2 p-4 transition-colors hover:bg-accent sm:p-5">
-            <span className="text-xl">{icon}</span>
+            <Icon className="h-5 w-5 text-muted-foreground group-hover:text-foreground" strokeWidth={1.75} />
             <span className="text-xs font-medium text-muted-foreground group-hover:text-foreground">
               {label}
             </span>

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { IndianRupee, XCircle, RefreshCw, Megaphone, Users, Send, CheckCircle2 } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Alert, AlertDescription } from '../components/ui/alert';
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
@@ -80,17 +81,17 @@ export default function Dashboard() {
 
       {/* Business metrics */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <StatCard label="Revenue (30d)" value={`₹${Math.round(insights?.revenue30d || 0).toLocaleString()}`} />
-        <StatCard label="No-show Rate (30d)" value={`${(insights?.noShowRate30d || 0).toFixed(1)}%`} />
-        <StatCard label="Repeat Customers (90d)" value={`${(insights?.repeatCustomerRate90d || 0).toFixed(1)}%`} />
+        <StatCard label="Revenue (30d)" value={`₹${Math.round(insights?.revenue30d || 0).toLocaleString()}`} icon={IndianRupee} />
+        <StatCard label="No-show Rate (30d)" value={`${(insights?.noShowRate30d || 0).toFixed(1)}%`} icon={XCircle} />
+        <StatCard label="Repeat Customers (90d)" value={`${(insights?.repeatCustomerRate90d || 0).toFixed(1)}%`} icon={RefreshCw} />
       </div>
 
       {/* Campaign summary */}
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-        <StatCard label="Campaigns (30d)" value={insights?.campaignSummary30d?.campaigns ?? 0} />
-        <StatCard label="Recipients" value={insights?.campaignSummary30d?.recipients ?? 0} />
-        <StatCard label="Sent" value={insights?.campaignSummary30d?.sent ?? 0} />
-        <StatCard label="Delivery Rate" value={`${Number(insights?.campaignSummary30d?.deliveryRate || 0).toFixed(1)}%`} />
+        <StatCard label="Campaigns (30d)" value={insights?.campaignSummary30d?.campaigns ?? 0} icon={Megaphone} />
+        <StatCard label="Recipients" value={insights?.campaignSummary30d?.recipients ?? 0} icon={Users} />
+        <StatCard label="Sent" value={insights?.campaignSummary30d?.sent ?? 0} icon={Send} />
+        <StatCard label="Delivery Rate" value={`${Number(insights?.campaignSummary30d?.deliveryRate || 0).toFixed(1)}%`} icon={CheckCircle2} />
       </div>
 
       {/* No-show trend + top risk customers */}

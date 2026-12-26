@@ -1,4 +1,5 @@
 import { useEffect, useState, useRef } from 'react';
+import { ClipboardList, X } from 'lucide-react';
 import api from '../../lib/api';
 import { Button } from '../../components/ui/button';
 import { Input } from '../../components/ui/input';
@@ -206,7 +207,7 @@ export default function Services() {
                         className="border-red-200 text-red-600 hover:bg-red-50"
                         onClick={() => deleteService(svc.id)}
                       >
-                        ✕
+                        <X className="h-4 w-4" strokeWidth={2} />
                       </Button>
                     </div>
                   </div>
@@ -214,7 +215,7 @@ export default function Services() {
             </div>
           ) : (
             <EmptyState
-              icon="📋"
+              icon={ClipboardList}
               title="No services yet"
               description="Add a service manually or import a CSV file."
             />

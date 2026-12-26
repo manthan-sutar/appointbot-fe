@@ -1,5 +1,22 @@
 import { useState, Fragment, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import {
+  Scissors,
+  Stethoscope,
+  Smile,
+  BookOpen,
+  Building2,
+  ClipboardList,
+  Users,
+  MessageCircle,
+  CalendarCheck2,
+  Check,
+  Sparkles,
+  X,
+  Info,
+  Zap,
+  PartyPopper,
+} from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import api from "../lib/api";
 import { Button } from "@/components/ui/button";
@@ -15,17 +32,19 @@ import {
 import { cn } from "@/lib/utils";
 
 const BUSINESS_TYPES = [
-  { value: "salon", label: "💇 Salon / Spa", desc: "Hair, beauty, wellness" },
+  { value: "salon", icon: Scissors, label: "Salon / Spa", desc: "Hair, beauty, wellness" },
   {
     value: "doctor",
-    label: "🩺 Doctor / Clinic",
+    icon: Stethoscope,
+    label: "Doctor / Clinic",
     desc: "Medical consultations",
   },
-  { value: "dentist", label: "🦷 Dentist", desc: "Dental care" },
-  { value: "tutor", label: "📚 Tutor / Coach", desc: "Education & coaching" },
+  { value: "dentist", icon: Smile, label: "Dentist", desc: "Dental care" },
+  { value: "tutor", icon: BookOpen, label: "Tutor / Coach", desc: "Education & coaching" },
   {
     value: "other",
-    label: "🏢 Other Business",
+    icon: Building2,
+    label: "Other Business",
     desc: "Any appointment-based service",
   },
 ];
@@ -46,22 +65,22 @@ const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const STEP_META = [
   {
     label: "Business details",
-    icon: "🏢",
+    icon: Building2,
     tip: "Tell us about your business — name, type, and contact.",
   },
   {
     label: "Services",
-    icon: "📋",
+    icon: ClipboardList,
     tip: "Add the services you offer. You can always edit these later.",
   },
   {
     label: "Team & hours",
-    icon: "👥",
+    icon: Users,
     tip: "Add your team and set business working hours (same for everyone).",
   },
   {
     label: "Connect WhatsApp",
-    icon: "💬",
+    icon: MessageCircle,
     tip: "Link your WhatsApp Business number so customers can book via chat.",
   },
 ];
@@ -319,7 +338,9 @@ export default function Onboarding() {
       >
         <Card className="max-w-md w-full text-center onb-success-enter" style={{ backgroundColor: "#fff", color: "#0f172a" }}>
           <CardHeader>
-            <div className="text-5xl mb-4 onb-success-icon">🎉</div>
+            <div className="onb-success-icon mb-4 flex justify-center text-emerald-500">
+              <PartyPopper className="h-12 w-12" strokeWidth={1.75} />
+            </div>
             <CardTitle className="text-2xl">You're all set!</CardTitle>
             <CardDescription>
               Your AI booking bot is live. Share the link below with your
@@ -329,8 +350,8 @@ export default function Onboarding() {
           <CardContent className="space-y-4">
             <div className="flex items-center gap-2 rounded-lg border bg-muted/50 p-3">
               <code className="flex-1 text-sm truncate text-left">{chatUrl}</code>
-              <Button variant="secondary" size="sm" onClick={copyUrl}>
-                {copied ? "✓ Copied!" : "Copy"}
+              <Button variant="secondary" size="sm" onClick={copyUrl} className="gap-1.5">
+                {copied ? (<><Check className="h-3.5 w-3.5" strokeWidth={2.5} /> Copied!</>) : "Copy"}
               </Button>
             </div>
             <div className="flex flex-wrap gap-3 justify-center">
@@ -338,9 +359,9 @@ export default function Onboarding() {
                 href={chatUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center justify-center rounded-lg bg-primary text-primary-foreground px-4 py-2 text-sm font-medium hover:opacity-90"
+                className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-primary text-primary-foreground px-4 py-2 text-sm font-medium hover:opacity-90"
               >
-                💬 Open Chat UI
+                <MessageCircle className="h-4 w-4" strokeWidth={2} /> Open Chat UI
               </a>
               <Link
                 to="/dashboard/"
@@ -367,7 +388,9 @@ export default function Onboarding() {
             to="/"
             className="inline-flex w-fit items-center gap-2 font-semibold text-foreground no-underline"
           >
-            <span className="text-xl">📅</span>
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 text-white">
+              <CalendarCheck2 className="h-4 w-4" strokeWidth={2.5} />
+            </span>
             <span>Booklyft</span>
           </Link>
 
@@ -390,7 +413,7 @@ export default function Onboarding() {
                       )}
                       aria-current={isActive ? "step" : undefined}
                     >
-                      {isDone ? "✓" : stepNum}
+                      {isDone ? <Check className="h-4 w-4" strokeWidth={2.5} /> : stepNum}
                     </div>
                     {i < STEP_META.length - 1 && (
                       <div
@@ -424,8 +447,11 @@ export default function Onboarding() {
 
           {/* Step title block — no border; spacing via padding */}
           <div className="flex items-start gap-4 pb-2">
-            <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-slate-100 text-xl">
-              {STEP_META[step - 1]?.icon}
+            <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-700">
+              {(() => {
+                const StepIcon = STEP_META[step - 1]?.icon;
+                return StepIcon ? <StepIcon className="h-5 w-5" strokeWidth={1.75} /> : null;
+              })()}
             </span>
             <div className="min-w-0">
               <CardTitle className="text-lg font-semibold tracking-tight">
@@ -490,6 +516,7 @@ export default function Onboarding() {
                           );
                         }}
                       >
+                        <t.icon className="mb-1.5 h-5 w-5 text-slate-500" strokeWidth={1.75} />
                         <div className="font-medium text-sm">{t.label}</div>
                         <div className="text-xs text-muted-foreground">{t.desc}</div>
                       </button>
@@ -540,8 +567,9 @@ export default function Onboarding() {
             {/* ── Step 2: Services ── */}
             {step === 2 && (
               <form onSubmit={submitStep2Services} className="flex flex-col gap-6">
-                <p className="rounded-lg bg-slate-50 p-3 text-sm text-muted-foreground">
-                  ✨ Suggested services for your business type — edit or add more
+                <p className="flex items-center gap-1.5 rounded-lg bg-slate-50 p-3 text-sm text-muted-foreground">
+                  <Sparkles className="h-4 w-4 flex-shrink-0 text-emerald-600" strokeWidth={2} />
+                  Suggested services for your business type — edit or add more
                 </p>
                 <div className="space-y-3">
                   {services.map((svc, i) => (
@@ -600,7 +628,7 @@ export default function Onboarding() {
                             setServices((sv) => sv.filter((_, j) => j !== i))
                           }
                         >
-                          ✕
+                          <X className="h-4 w-4" strokeWidth={2} />
                         </Button>
                       )}
                     </div>
@@ -670,7 +698,7 @@ export default function Onboarding() {
                             setStaff((st) => st.filter((_, j) => j !== i))
                           }
                         >
-                          ✕
+                          <X className="h-4 w-4" strokeWidth={2} />
                         </Button>
                       )}
                     </div>
@@ -917,7 +945,7 @@ export default function Onboarding() {
                         onClick={() => setMetaFeeOpen(o => !o)}
                       >
                         <span className="flex items-center gap-2">
-                          <span>ℹ️</span>
+                          <Info className="h-4 w-4 text-blue-600" strokeWidth={2} />
                           <span>About Meta's WhatsApp fees</span>
                         </span>
                         <span className={`text-slate-400 transition-transform text-xs ${metaFeeOpen ? 'rotate-180' : ''}`}>▾</span>
@@ -925,10 +953,10 @@ export default function Onboarding() {
                       {metaFeeOpen && (
                         <div className="mt-2.5 space-y-1.5 border-t border-blue-200 pt-2.5 text-slate-600 leading-relaxed">
                           <p>
-                            <span className="font-medium text-emerald-700">✓ Booking conversations</span> — when customers message you first, the entire chat is <span className="font-medium">free</span>.
+                            <span className="inline-flex items-center gap-1 font-medium text-emerald-700"><Check className="h-3.5 w-3.5" strokeWidth={2.5} /> Booking conversations</span> — when customers message you first, the entire chat is <span className="font-medium">free</span>.
                           </p>
                           <p>
-                            <span className="font-medium text-slate-700">⚡ Appointment reminders</span> — messages your bot sends outside the chat window (e.g. a reminder the day before) cost <span className="font-medium">~₹0.40 per message</span> (India). This is charged by Meta directly to your WhatsApp Business account.
+                            <span className="inline-flex items-center gap-1 font-medium text-slate-700"><Zap className="h-3.5 w-3.5" strokeWidth={2} /> Appointment reminders</span> — messages your bot sends outside the chat window (e.g. a reminder the day before) cost <span className="font-medium">~₹0.40 per message</span> (India). This is charged by Meta directly to your WhatsApp Business account.
                           </p>
                           <p className="text-xs text-slate-500">
                             Most businesses pay under ₹100/month in Meta fees.{' '}

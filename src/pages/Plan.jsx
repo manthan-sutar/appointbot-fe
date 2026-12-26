@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { FlaskConical, PartyPopper, Check } from 'lucide-react';
 import api from '../lib/api';
 import { Button } from '../components/ui/button';
 import { Card } from '../components/ui/card';
@@ -107,8 +108,9 @@ export default function Plan() {
       <div>
         <h1 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">Subscription Plan</h1>
         <p className="mt-0.5 mb-2 text-sm text-slate-500">Choose the plan that fits your business. Upgrade or downgrade anytime.</p>
-        <span className="inline-block rounded-lg border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs font-medium text-amber-800 sm:text-sm">
-          🎭 Demo mode — no payment required.
+        <span className="inline-flex items-center gap-1.5 rounded-lg border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs font-medium text-amber-800 sm:text-sm">
+          <FlaskConical className="h-3.5 w-3.5" strokeWidth={2} />
+          Demo mode — no payment required.
         </span>
       </div>
 
@@ -131,7 +133,10 @@ export default function Plan() {
           </button>
         </div>
         {billing === 'yearly' && (
-          <p className="m-0 text-sm font-semibold text-emerald-600">🎉 2 months free — billed annually</p>
+          <p className="m-0 flex items-center gap-1.5 text-sm font-semibold text-emerald-600">
+            <PartyPopper className="h-4 w-4" strokeWidth={2} />
+            2 months free — billed annually
+          </p>
         )}
       </div>
 
@@ -193,7 +198,7 @@ export default function Plan() {
               <ul className="mb-6 list-none flex-1 space-y-2 p-0">
                 {plan.features.map(f => (
                   <li key={f} className="flex items-center gap-2 text-sm text-slate-700">
-                    <span className="font-semibold text-emerald-600">✓</span> {f}
+                    <Check className="h-4 w-4 flex-shrink-0 text-emerald-600" strokeWidth={2.5} /> {f}
                   </li>
                 ))}
               </ul>
@@ -229,11 +234,11 @@ export default function Plan() {
                 ['Staff members',      '2',       '10',       'Unlimited'],
                 ['Services',           '3',       '20',       'Unlimited'],
                 ['Bookings / month',   '50',      '500',      'Unlimited'],
-                ['WhatsApp bot',       '✓',       '✓',        '✓'],
-                ['AI assistant',       '✓',       '✓',        '✓'],
-                ['WhatsApp reminders', '—',       '✓',        '✓'],
-                ['Analytics',          '—',       '—',        '✓'],
-                ['Yearly billing',     '—',       '✓',        '✓'],
+                ['WhatsApp bot',       true,      true,       true],
+                ['AI assistant',       true,      true,       true],
+                ['WhatsApp reminders', false,     true,       true],
+                ['Analytics',          false,     false,      true],
+                ['Yearly billing',     false,     true,       true],
                 ['Support',            'Email',   'Priority', 'Dedicated'],
               ].map(([feature, ...vals]) => (
                 <tr key={feature}>
@@ -242,10 +247,10 @@ export default function Plan() {
                     <td
                       key={i}
                       className={`border-b border-slate-100 px-4 py-2.5 text-center text-[13px] ${
-                        v === '—' ? 'text-slate-300' : v === '✓' ? 'font-bold text-green-600' : 'text-slate-700'
+                        v === false ? 'text-slate-300' : v === true ? 'font-bold text-green-600' : 'text-slate-700'
                       }`}
                     >
-                      {v}
+                      {v === true ? <Check className="mx-auto h-4 w-4" strokeWidth={2.5} /> : v === false ? '—' : v}
                     </td>
                   ))}
                 </tr>

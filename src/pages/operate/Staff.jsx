@@ -1,4 +1,5 @@
 import { useEffect, useState, useRef } from 'react';
+import { Users, X, Clock } from 'lucide-react';
 import api from '../../lib/api';
 import { Button } from '../../components/ui/button';
 import { Input } from '../../components/ui/input';
@@ -22,6 +23,9 @@ export default function Staff() {
   const [staff, setStaff] = useState([]);
   const [loading, setLoading] = useState(true);
   const [importing, setImporting] = useState(false);
+  const [delayOpenFor, setDelayOpenFor] = useState(null);
+  const [delayValue, setDelayValue] = useState('15');
+  const [delaySubmitting, setDelaySubmitting] = useState(false);
   const fileInputRef = useRef(null);
 
   useEffect(() => {
@@ -47,6 +51,24 @@ export default function Staff() {
       showToast('Staff saved!');
     } catch {
       showToast('Failed to save staff', { variant: 'destructive' });
+    }
+  }
+
+  async function submitDelay(id, minutes) {
+    setDelaySubmitting(true);
+    try {
+      const { data } = await api.put(`/business/staff/${id}/delay`, { minutes });
+      setStaff((st) => st.map((m) => (m.id === id ? { ...m, delay_minutes: minutes } : m)));
+      showToast(
+        minutes === 0
+          ? 'Delay cleared.'
+          : `Marked ${minutes} min late — notified ${data.notified ?? 0} upcoming patient(s).`,
+      );
+      setDelayOpenFor(null);
+    } catch (err) {
+      showToast(err.response?.data?.error || 'Failed to update delay', { variant: 'destructive' });
+    } finally {
+      setDelaySubmitting(false);
     }
   }
 
@@ -177,6 +199,51 @@ export default function Staff() {
                   <Button type="button" size="sm" onClick={() => saveStaffMember(member)}>
                     Save
                   </Button>
+                  {member.delay_minutes > 0 ? (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      className="gap-1.5 border-amber-200 text-amber-700 hover:bg-amber-50"
+                      disabled={delaySubmitting}
+                      onClick={() => submitDelay(member.id, 0)}
+                    >
+                      <Clock className="h-3.5 w-3.5" strokeWidth={2} />
+                      {member.delay_minutes} min late — Clear
+                    </Button>
+                  ) : delayOpenFor === member.id ? (
+                    <div className="flex items-center gap-1.5">
+                      <Input
+                        type="number"
+                        min="1"
+                        className="w-20"
+                        value={delayValue}
+                        onChange={(e) => setDelayValue(e.target.value)}
+                      />
+                      <Button
+                        type="button"
+                        size="sm"
+                        disabled={delaySubmitting}
+                        onClick={() => submitDelay(member.id, Math.max(1, parseInt(delayValue, 10) || 0))}
+                      >
+                        Notify
+                      </Button>
+                      <Button type="button" variant="ghost" size="sm" onClick={() => setDelayOpenFor(null)}>
+                        <X className="h-4 w-4" strokeWidth={2} />
+                      </Button>
+                    </div>
+                  ) : (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      className="gap-1.5"
+                      onClick={() => { setDelayOpenFor(member.id); setDelayValue('15'); }}
+                    >
+                      <Clock className="h-3.5 w-3.5" strokeWidth={2} />
+                      Running Late
+                    </Button>
+                  )}
                   <Button
                     type="button"
                     variant="outline"
@@ -184,13 +251,13 @@ export default function Staff() {
                     className="border-red-200 text-red-600 hover:bg-red-50"
                     onClick={() => deleteStaff(member.id)}
                   >
-                    ✕
+                    <X className="h-4 w-4" strokeWidth={2} />
                   </Button>
                 </div>
               ))
           ) : (
             <EmptyState
-              icon="👤"
+              icon={Users}
               title="No staff yet"
               description="Add staff manually or import a CSV file."
             />

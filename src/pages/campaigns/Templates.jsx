@@ -163,14 +163,15 @@ export default function CampaignTemplates() {
               </div>
               <div>
                 <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500">Send Type</label>
-                <select
-                  className="w-full rounded-lg border bg-card px-3 py-2 text-sm outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  value={sendMode}
-                  onChange={(e) => setSendMode(e.target.value)}
-                >
-                  <option value="text">Text only</option>
-                  <option value="template">Meta template</option>
-                </select>
+                <Select value={sendMode} onValueChange={setSendMode}>
+                  <SelectTrigger className="w-full">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="text">Text only</SelectItem>
+                    <SelectItem value="template">Meta template</SelectItem>
+                  </SelectContent>
+                </Select>
               </div>
             </div>
 

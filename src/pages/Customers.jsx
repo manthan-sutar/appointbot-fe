@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { Search } from 'lucide-react';
 import api from '../lib/api';
 import { Card, CardContent } from '../components/ui/card';
 import { Button } from '../components/ui/button';
@@ -161,22 +162,26 @@ export default function Customers() {
       <div className="grid gap-4 lg:grid-cols-[1.2fr_1fr]">
         <Card className="overflow-hidden rounded-xl border bg-card shadow-sm">
           <div className="flex flex-wrap gap-2 border-b border p-3">
-            <input
-              className="min-w-[220px] flex-1 rounded-lg border px-3 py-2 text-sm outline-none"
-              value={search}
-              onChange={(e) => onSearchChange(e.target.value)}
-              placeholder="Search by name or phone..."
-            />
-            <select
-              className="rounded-lg border px-3 py-2 text-sm outline-none"
-              value={sort}
-              onChange={(e) => onSortChange(e.target.value)}
-            >
-              <option value="risk">Sort: Risk</option>
-              <option value="last_visit">Sort: Last Visit</option>
-              <option value="spend">Sort: Spend</option>
-              <option value="name">Sort: Name</option>
-            </select>
+            <div className="relative min-w-[220px] flex-1">
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" strokeWidth={1.75} />
+              <Input
+                className="pl-9"
+                value={search}
+                onChange={(e) => onSearchChange(e.target.value)}
+                placeholder="Search by name or phone..."
+              />
+            </div>
+            <Select value={sort} onValueChange={onSortChange}>
+              <SelectTrigger className="w-[180px]">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="risk">Sort: Risk</SelectItem>
+                <SelectItem value="last_visit">Sort: Last Visit</SelectItem>
+                <SelectItem value="spend">Sort: Spend</SelectItem>
+                <SelectItem value="name">Sort: Name</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
 
           {loading ? (
@@ -242,8 +247,8 @@ export default function Customers() {
               <div>
                 <div className="mb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Add Note</div>
                 <div className="flex gap-2">
-                  <input
-                    className="flex-1 rounded-lg border px-3 py-2 text-sm outline-none"
+                  <Input
+                    className="flex-1"
                     value={noteInput}
                     onChange={(e) => setNoteInput(e.target.value)}
                     placeholder="Write a quick note..."

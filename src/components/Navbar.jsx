@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { CalendarCheck2 } from 'lucide-react';
 import { Button } from '../components/ui/button';
 
 export default function Navbar() {
@@ -13,7 +14,9 @@ export default function Navbar() {
       <div className="mx-auto flex h-16 max-w-5xl items-center gap-4 px-5">
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2.5 text-sm font-bold tracking-tight text-slate-900">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-base">📅</span>
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-sm">
+            <CalendarCheck2 className="h-4 w-4" strokeWidth={2.5} />
+          </span>
           <span>Booklyft</span>
         </Link>
 

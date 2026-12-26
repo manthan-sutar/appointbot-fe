@@ -33,6 +33,7 @@ import { ScrollArea } from '../components/ui/scroll-area';
 import { Textarea } from '../components/ui/textarea';
 import { Avatar, AvatarFallback } from '../components/ui/avatar';
 import { toast } from 'sonner';
+import { CalendarDays, Clock, ClipboardList, CalendarRange, Hourglass, X } from 'lucide-react';
 
 const STATUS_VARIANT = {
   confirmed: 'default',
@@ -49,10 +50,11 @@ const CONFIRMATION_VARIANT = {
 };
 
 const VIEW_TABS = [
-  { id: 'upcoming', label: '📅 Upcoming' },
-  { id: 'today',    label: '🕐 Today' },
-  { id: 'all',      label: '📋 All' },
-  { id: 'range',    label: '🗓️ Date Range' },
+  { id: 'upcoming', label: 'Upcoming', icon: CalendarDays },
+  { id: 'today',    label: 'Today', icon: Clock },
+  { id: 'all',      label: 'All', icon: ClipboardList },
+  { id: 'range',    label: 'Date Range', icon: CalendarRange },
+  { id: 'waitlist', label: 'Waitlist', icon: Hourglass },
 ];
 
 /** Base UI / Radix-style selects reject empty string as SelectItem value — use a sentinel. */
@@ -176,6 +178,7 @@ export default function Appointments() {
   }, []);
 
   const load = useCallback(async () => {
+    if (view === 'waitlist') return; // WaitlistSection fetches its own data
     setLoading(true);
     setError('');
     try {
@@ -440,13 +443,20 @@ export default function Appointments() {
       </div>
 
       <Tabs value={view} onValueChange={(val) => applyFilter(setView, val)}>
-        <TabsList className="grid w-full grid-cols-4">
+        <TabsList className="grid w-full grid-cols-5">
           {VIEW_TABS.map(t => (
-            <TabsTrigger key={t.id} value={t.id}>{t.label}</TabsTrigger>
+            <TabsTrigger key={t.id} value={t.id} className="gap-1.5">
+              <t.icon className="h-3.5 w-3.5" strokeWidth={2} />
+              {t.label}
+            </TabsTrigger>
           ))}
         </TabsList>
       </Tabs>
 
+      {view === 'waitlist' ? (
+        <WaitlistSection />
+      ) : (
+      <>
       {/* Filters row */}
       <div className="flex flex-wrap gap-2">
         <div className="flex min-w-[200px] flex-1 basis-[220px]">
@@ -533,7 +543,9 @@ export default function Appointments() {
           </div>
         ) : rows.length === 0 && !error ? (
           <div className="py-16 text-center">
-            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-muted text-3xl">📅</div>
+            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-muted text-muted-foreground">
+              <CalendarDays className="h-6 w-6" strokeWidth={1.75} />
+            </div>
             <div className="text-base font-semibold text-foreground">No appointments found</div>
             <div className="mt-1 text-sm text-muted-foreground">Try adjusting your filters or switching the view.</div>
           </div>
@@ -653,6 +665,8 @@ export default function Appointments() {
           </>
         )}
       </Card>
+      </>
+      )}
 
       <Dialog open={!!rescheduleTarget} onOpenChange={(open) => !open && closeReschedule()}>
         <DialogContent className="max-w-lg">
@@ -994,3 +1008,107 @@ export default function Appointments() {
   );
 }
 
+
+// ─── Waitlist tab — customers waiting for a cancelled slot to open up ────────
+function WaitlistSection() {
+  const [entries, setEntries] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [removingId, setRemovingId] = useState(null);
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    setError('');
+    try {
+      const { data } = await api.get('/business/waitlist');
+      setEntries(data.waitlist || []);
+    } catch (err) {
+      setError(err.response?.data?.error || 'Failed to load waitlist.');
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => { load(); }, [load]);
+
+  const remove = async (id) => {
+    setRemovingId(id);
+    try {
+      await api.delete(`/business/waitlist/${id}`);
+      setEntries((prev) => prev.filter((e) => e.id !== id));
+      toast.success('Removed from waitlist');
+    } catch (err) {
+      toast.error(err.response?.data?.error || 'Failed to remove entry');
+    } finally {
+      setRemovingId(null);
+    }
+  };
+
+  return (
+    <Card className="overflow-hidden rounded-xl border bg-card shadow-sm">
+      {error && (
+        <Alert variant="destructive" className="m-4">
+          <AlertDescription>{error}</AlertDescription>
+        </Alert>
+      )}
+      {loading ? (
+        <div className="flex items-center justify-center gap-3 py-10 text-sm text-muted-foreground">
+          <div className="h-2 w-2 animate-pulse rounded-full bg-foreground/40" />
+          Loading waitlist...
+        </div>
+      ) : entries.length === 0 ? (
+        <div className="py-16 text-center">
+          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-muted text-muted-foreground">
+            <Hourglass className="h-6 w-6" strokeWidth={1.75} />
+          </div>
+          <div className="text-base font-semibold text-foreground">No one's waiting right now</div>
+          <div className="mt-1 text-sm text-muted-foreground">
+            When a customer hits a fully-booked day, they can reply *WAITLIST* and they'll show up here — auto-notified the moment a slot opens.
+          </div>
+        </div>
+      ) : (
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Customer</TableHead>
+              <TableHead>Requested Date</TableHead>
+              <TableHead>Staff</TableHead>
+              <TableHead>Service</TableHead>
+              <TableHead>Status</TableHead>
+              <TableHead className="text-right">Actions</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {entries.map((e) => (
+              <TableRow key={e.id}>
+                <TableCell>
+                  <div className="font-medium text-foreground">{e.customer_name || e.customer_phone}</div>
+                  <div className="text-xs text-muted-foreground">{e.customer_phone}</div>
+                </TableCell>
+                <TableCell>{new Date(e.requested_date).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' })}</TableCell>
+                <TableCell>{e.staff_name || '—'}</TableCell>
+                <TableCell>{e.service_name || '—'}</TableCell>
+                <TableCell>
+                  <Badge variant={e.status === 'notified' ? 'default' : 'outline'}>
+                    {e.status === 'notified' ? 'Notified — awaiting reply' : 'Waiting'}
+                  </Badge>
+                </TableCell>
+                <TableCell className="text-right">
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    disabled={removingId === e.id}
+                    onClick={() => remove(e.id)}
+                  >
+                    <X className="h-4 w-4" strokeWidth={2} />
+                  </Button>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      )}
+    </Card>
+  );
+}
